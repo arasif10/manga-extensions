@@ -2,17 +2,17 @@
   {
     "name": "Manga Ball",
     "pkg": "eu.kanade.tachiyomi.extension.all.mangaball",
-    "apk": "tachiyomi-all.mangaball-v1.6.1.apk",
+    "apk": "tachiyomi-all.mangaball-v1.6.2.apk",
     "lang": "all",
-    "code": 1,
-    "version": "1.6.1",
+    "code": 2,
+    "version": "1.6.2",
     "nsfw": 0,
     "sources": [
       {
         "name": "Manga Ball",
         "lang": "all",
         "id": "177929529580796750",
-        "baseUrl": "https://mangaball.com"
+        "baseUrl": "https://mangaball.net"
       }
     ]
   },
