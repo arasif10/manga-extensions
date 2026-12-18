@@ -78,15 +78,18 @@ class Image(
     private val file: String? = null,
     private val cover: Cover? = null,
 ) {
-    // The MangaDex mirror is the only field that is consistently a full, live image URL.
-    val best: String? get() = listOfNotNull(cdnMangadex, cover?.url, file, cdnMangaupdate)
+    // The site's own cover CDN is live; the MangaDex mirror now answers with a challenge page.
+    val best: String? get() = listOfNotNull(cover?.url, file, cdnMangaupdate, cdnMangadex)
         .firstOrNull { it.isNotBlank() }
 
     @Serializable
     class Cover(
         private val path: String? = null,
     ) {
-        val url: String? get() = path?.takeIf { it.isNotBlank() }?.let { "$COVER_CDN/$it" }
+        val url: String? get() = path?.takeIf { it.isNotBlank() }?.let {
+            val clean = it.replace('\\', '/').trimStart('/')
+            "$COVER_CDN/$clean"
+        }
     }
 }
 
@@ -104,7 +107,7 @@ class TitleDetail(
     private val status: String? = null,
     private val originalLanguage: String? = null,
     private val description: List<String>? = null,
-    private val authors: List<Author>? = null,
+    @SerialName("author") private val authors: List<Author>? = null,
     private val tags: List<Tag>? = null,
     @SerialName("alternateName") private val alternateNames: List<String>? = null,
 ) {

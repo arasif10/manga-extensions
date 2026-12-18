@@ -26,6 +26,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonElement
+import okhttp3.Headers
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType
@@ -52,6 +53,13 @@ abstract class MangaBall :
     ConfigurableSource {
 
     private val preferences by getPreferencesLazy()
+
+    // Cloudflare rejects requests that carry no browser User-Agent.
+    override fun Headers.Builder.configureHeaders(): Headers.Builder = apply {
+        set("User-Agent", MOBILE_USER_AGENT)
+        set("Accept", "application/json, text/plain, */*")
+        set("Accept-Language", "en-US,en;q=0.9")
+    }
 
     private val adultMode: String
         get() = if (preferences.getBoolean(NSFW_PREF, false)) "no_18" else "all"
@@ -427,7 +435,10 @@ private class JsonBody(private val json: String) : RequestBody() {
 
 private val JSON_MEDIA_TYPE: MediaType = "application/json".toMediaType()
 
-private const val API_URL = "https://api.mangaball.com/api/v1"
+private const val API_URL = "https://api.mangaball.net/api/v1"
+private const val MOBILE_USER_AGENT =
+    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 " +
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
 private const val PAGE_SIZE = 24
 private const val NSFW_PREF = "pref_hide_nsfw"
 private const val MERGE_PREF = "pref_merge_duplicate_chapters"
